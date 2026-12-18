@@ -1,0 +1,62 @@
+[
+    {
+        "dataset": "ETTh1",
+        "model": "PatchTST",
+        "feature": "原始特征",
+        "folder_dist": "./results\\long_term_forecast_web_test_ETTh1_PatchTST_ETTh1_ftMS_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc1_ebtimeF_dtTrue_test_0",
+        "folder_orig": "./results\\long_term_forecast_PatchTST_original_96_96_PatchTST_ETTh1_ftMS_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc1_ebtimeF_dtTrue_Exp_0",
+        "time": "22:04:42",
+        "total_samples": 2785,
+        "mse": 0.056686487048864365
+    },
+    {
+        "dataset": "ETTh1",
+        "model": "DLinear",
+        "feature": "原始特征",
+        "folder_dist": "./results\\long_term_forecast_web_test_ETTh1_DLinear_ETTh1_ftMS_sl96_ll48_pl96_dm512_nh8_el1_dl1_df2048_expand2_dc4_fc1_ebtimeF_dtTrue_test_0",
+        "folder_orig": "./results\\long_term_forecast_DLinear_original_96_96_DLinear_ETTh1_ftMS_sl96_ll48_pl96_dm512_nh8_el1_dl1_df2048_expand2_dc4_fc1_ebtimeF_dtTrue_Exp_0",
+        "time": "22:20:49",
+        "total_samples": 2785,
+        "mse": 0.06526335328817368
+    },
+    {
+        "dataset": "ETTh1",
+        "model": "Transformer",
+        "feature": "原始特征",
+        "folder_dist": "./results\\long_term_forecast_web_test_ETTh1_Transformer_ETTh1_ftMS_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc1_ebtimeF_dtTrue_test_0",
+        "folder_orig": "./results\\long_term_forecast_Transformer_original_96_96_Transformer_ETTh1_ftMS_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc1_ebtimeF_dtTrue_Exp_0",
+        "time": "19:53:32",
+        "total_samples": 2785,
+        "mse": 0.992542564868927
+    },
+    {
+        "dataset": "ETTh1",
+        "model": "PatchTST",
+        "feature": "加入 DTNH 特征",
+        "folder_dist": "./results\\long_term_forecast_web_test_ETTh1_PatchTST_ETTh1_ftMS_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc1_ebtimeF_dtTrue_test_0",
+        "folder_orig": "./results\\long_term_forecast_PatchTST_original_96_96_PatchTST_ETTh1_ftMS_sl96_ll48_pl96_dm128_nh16_el3_dl1_df256_expand2_dc4_fc1_ebtimeF_dtTrue_Exp_0",
+        "time": "21:21:06",
+        "total_samples": 2785,
+        "mse": 0.0031127636320888996
+    },
+    {
+        "dataset": "ETTh1",
+        "model": "DLinear",
+        "feature": "加入 DTNH 特征",
+        "folder_dist": "./results\\long_term_forecast_web_test_ETTh1_DLinear_ETTh1_ftMS_sl96_ll48_pl96_dm512_nh8_el1_dl1_df2048_expand2_dc4_fc1_ebtimeF_dtTrue_test_0",
+        "folder_orig": "./results\\long_term_forecast_DLinear_original_96_96_DLinear_ETTh1_ftMS_sl96_ll48_pl96_dm512_nh8_el1_dl1_df2048_expand2_dc4_fc1_ebtimeF_dtTrue_Exp_0",
+        "time": "23:11:38",
+        "total_samples": 2785,
+        "mse": 0.007784582208842039
+    },
+    {
+        "dataset": "ETTh1",
+        "model": "Transformer",
+        "feature": "加入 DTNH 特征",
+        "folder_dist": "./results\\long_term_forecast_web_test_ETTh1_Transformer_ETTh1_ftMS_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc1_ebtimeF_dtTrue_test_0",
+        "folder_orig": "./results\\long_term_forecast_Transformer_original_96_96_Transformer_ETTh1_ftMS_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc1_ebtimeF_dtTrue_Exp_0",
+        "time": "01:52:01",
+        "total_samples": 2785,
+        "mse": 0.10529561340808868
+    }
+]
