@@ -162,7 +162,9 @@ with tab2:
 
     # -------- 生成 DTNH --------
     st.subheader("⚡ 为自定义数据生成 DTNH 特征")
-    all_csv_files = [f for f in os.listdir("./dataset/ETT-small") if f.endswith(".csv")]
+    DATASET_DIR = "./dataset/ETT-small"
+    os.makedirs(DATASET_DIR, exist_ok=True)
+    all_csv_files = [f for f in os.listdir(DATASET_DIR) if f.endswith(".csv")]
     all_csv_files.sort()
 
     if len(all_csv_files) == 0:
