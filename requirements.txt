@@ -12,3 +12,7 @@ transformers
 datasets
 sktime
 tensorboard
+matplotlib
+sympy
+scipy
+PyWavelets
