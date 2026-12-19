@@ -16,3 +16,5 @@ matplotlib
 sympy
 scipy
 PyWavelets
+reformer-pytorch
+local-attention
