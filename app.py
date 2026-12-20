@@ -460,11 +460,6 @@ with tab2:
                     # 🚨 关键补齐：checkpoints 属性
                     checkpoints='./checkpoints/',
                     use_dtw=False,
-                    use_amp=False,
-                    output_attention=False,
-                    distil=True,
-                    individual=False,
-                    use_norm=0,
                 )
 
                 st.info("⏳ 正在云端直接训练，请稍候...")
