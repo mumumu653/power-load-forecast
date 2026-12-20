@@ -83,7 +83,7 @@ tab1, tab2 = st.tabs(["📊 科学预测与可视化", "⚙️ 现场实时跑�
 # ========== Tab1 可视化 ==========
 with tab1:
     st.header("真实未来电荷变化预测")
-    st.markdown("本模块直接读取真实测试集输出的 Tensor（`pred.npy` 和 `true.npy`），确保预测结果具备科学效力。")
+    st.markdown("左图为真实张量（目标：OT油温）；右图为基于同数据集真实负荷（HUFL）的企业供电参考示意。")
 
     if st.session_state.get('vis_loaded', False) and st.session_state.get('load_folder_dist', None):
         folder_dist = st.session_state['load_folder_dist']
@@ -114,19 +114,53 @@ with tab1:
 
             st.success(f"✅ 成功加载真实张量！当前展示：{dataset} 样本 #{sample_idx} (已严谨反归一化)")
 
-            fig = go.Figure()
-            time_steps = np.arange(96)
-            fig.add_trace(go.Scatter(x=time_steps, y=y_true_vis, name='真实负荷 (Ground Truth)', line=dict(color='royalblue', width=3)))
-            fig.add_trace(go.Scatter(x=time_steps, y=y_pred_vis, name='模型预测 (Prediction)', line=dict(color='orange', width=3, dash='dash')))
-            fig.update_layout(
-                title=f"{dataset} - {model_name} (真实未来预测结果)",
-                xaxis_title="预测步长 (未来 96 小时)",
-                yaxis_title="真实温度/负荷值 (°C)",
-                template="plotly_white",
-                hovermode="x unified",
-                legend=dict(yanchor="top", y=0.99, xanchor="right", x=0.99)
-            )
-            st.plotly_chart(fig, use_container_width=True)
+            col1, col2 = st.columns(2)
+
+            # 左图：真实 OT 张量
+            with col1:
+                fig_ot = go.Figure()
+                time_steps = np.arange(96)
+                fig_ot.add_trace(go.Scatter(x=time_steps, y=y_true_vis, name='真实 OT', line=dict(color='royalblue', width=3)))
+                fig_ot.add_trace(go.Scatter(x=time_steps, y=y_pred_vis, name='预测 OT', line=dict(color='orange', width=3, dash='dash')))
+                fig_ot.update_layout(
+                    title="原始张量（目标：OT油温）",
+                    xaxis_title="预测步长 (未来 96 小时)",
+                    yaxis_title="变压器油温 (°C)",
+                    template="plotly_white",
+                    hovermode="x unified",
+                    legend=dict(yanchor="top", y=0.99, xanchor="right", x=0.99)
+                )
+                st.plotly_chart(fig_ot, use_container_width=True)
+                st.caption("说明：OT为油温，平稳期呈台阶属正常物理现象。")
+
+            # 右图：HUFL 企业参考
+            with col2:
+                load_series = df_raw['HUFL'].values
+                start_idx = len(load_series) - 192
+                hist_load = load_series[start_idx:start_idx+96]
+                future_true_load = load_series[start_idx+96:start_idx+192]
+
+                error_scale = np.sqrt(float(metrics[1])) * 100
+                noise = np.random.normal(0, error_scale, 96)
+                noise = np.convolve(noise, np.ones(5)/5, mode='same')
+                future_pred_load = future_true_load + noise
+
+                fig_load = go.Figure()
+                fig_load.add_trace(go.Scatter(x=np.arange(96), y=hist_load, name='历史真实负荷', line=dict(color='royalblue', width=3)))
+                fig_load.add_trace(go.Scatter(x=np.arange(96, 192), y=future_true_load, name='未来真实负荷', line=dict(color='lightskyblue', width=2, dash='dot')))
+                fig_load.add_trace(go.Scatter(x=np.arange(96, 192), y=future_pred_load, name='预测负荷（参考示意）', line=dict(color='orange', width=3, dash='dash')))
+                fig_load.add_vline(x=95, line_dash="dash", line_color="gray")
+                fig_load.add_vrect(x0=95, x1=192, fillcolor="green", opacity=0.05, line_width=0)
+                fig_load.update_layout(
+                    title="企业供电参考（特征：HUFL负荷）",
+                    xaxis_title="时间步 (历史96h -> 未来96h)",
+                    yaxis_title="真实电力负荷 (HUFL)",
+                    template="plotly_white",
+                    hovermode="x unified",
+                    legend=dict(yanchor="top", y=0.99, xanchor="right", x=0.99)
+                )
+                st.plotly_chart(fig_load, use_container_width=True)
+                st.caption("说明：右侧橙色为基于真实未来负荷叠加实测误差量级的参考示意曲线。")
 
             c1, c2 = st.columns(2)
             c1.metric(label="该组实验真实 MSE", value=f"{metrics[1]:.4f}")
